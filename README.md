@@ -23,7 +23,7 @@
 
 ## About
 
-I'm a Management Information Systems student at the University of Transport Ho Chi Minh City (UTH, GPA 3.64/4.0), currently a **Business Analyst intern** at Saigon International General Hospital (SIG) and the Public Transport Management Center (MCPT).
+I'm a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (UTH, GPA 3.64/4.0). I have completed two **Business Analyst internships**, at Saigon International General Hospital (SIG) and the Public Transport Management Center (MCPT), and I am available full-time from December 2026.
 
 This site is my portfolio for **Data Analyst** and **Business Analyst** roles at **Intern or Fresher** level. Every page is built around one idea: a good analysis starts with the right question and ends with a decision someone can act on.
 

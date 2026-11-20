@@ -4,3 +4,5 @@ dist
 *.tsbuildinfo
 # private notes, never publish
 thong-tin/
+# internal planning docs (name employers and personal details)
+docs/superpowers/

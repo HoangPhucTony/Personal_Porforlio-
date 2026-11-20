@@ -104,7 +104,8 @@ export default function About() {
   const { about } = profile;
   const [l1, l2, l3] = t(about.headline).split("\n");
   const edu = about.education;
-  const jobs = profile.experience.filter((e) => e.current);
+  // the internships (entries with an employer), so the tile stays after they end
+  const jobs = profile.experience.filter((e) => e.org);
   const cert = profile.experience.find((e) => e.link);
 
   return (
@@ -150,7 +151,7 @@ export default function About() {
           </div>
         </Reveal>
 
-        {/* Experience — the current internships */}
+        {/* Experience — the internships; the ping shows only while one is current */}
         {jobs.length > 0 && (
           <Reveal delay={0.05} className="tile group flex flex-col overflow-hidden">
             <a href="#experience" className="flex flex-1 flex-col">
@@ -158,7 +159,7 @@ export default function About() {
               <Logos logos={jobs.map((j) => j.logo)} />
               <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
                 <p className="label flex items-center gap-2">
-                  <Ping />
+                  {jobs.some((j) => j.current) && <Ping />}
                   {t(ui.experienceCard)}
                 </p>
                 <p className="mt-2 text-lg font-semibold leading-snug transition-colors duration-300 group-hover:text-accent">

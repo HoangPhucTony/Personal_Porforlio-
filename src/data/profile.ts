@@ -87,8 +87,8 @@ export const profile = {
       greeting: { en: "Dear Hiring Manager,", vi: "Kính gửi Anh/Chị phụ trách tuyển dụng," },
       paragraphs: [
         {
-          en: "I am writing to apply for the Data Analyst position. I am a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (GPA 3.64/4.0), and I am currently an intern at Saigon International General Hospital, where much of my work is data analysis and reporting.",
-          vi: "Em xin ứng tuyển vị trí Data Analyst. Em là sinh viên năm cuối ngành Hệ thống thông tin quản lý, Trường Đại học Giao thông Vận tải TP.HCM (GPA 3.64/4.0), hiện đang thực tập tại Bệnh viện Đa khoa Quốc tế Sài Gòn, nơi nhiều công việc của em liên quan đến phân tích dữ liệu và báo cáo.",
+          en: "I am writing to apply for the Data Analyst position. I am a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (GPA 3.64/4.0), and I have recently completed an internship at Saigon International General Hospital, where much of my work was data analysis and reporting.",
+          vi: "Em xin ứng tuyển vị trí Data Analyst. Em là sinh viên năm cuối ngành Hệ thống thông tin quản lý, Trường Đại học Giao thông Vận tải TP.HCM (GPA 3.64/4.0), vừa hoàn thành kỳ thực tập tại Bệnh viện Đa khoa Quốc tế Sài Gòn, nơi nhiều công việc của em liên quan đến phân tích dữ liệu và báo cáo.",
         },
         {
           en: "At the hospital, I broke net revenue down into six drivers and measured how much each one changed, down to specialty and doctor level, which moved the discussion from patient volume to order rates. I also built the first dashboard for corporate health check contracts from scratch, with clear KPIs and data-quality checks, so the CEO and the FP&A team can see where each contract and payment is waiting. In my university projects, I built Power BI models with DAX and learned to check my own numbers carefully: re-running one project revealed a data leak that made a model look perfect.",
@@ -111,12 +111,12 @@ export const profile = {
       greeting: { en: "Dear Hiring Manager,", vi: "Kính gửi Anh/Chị phụ trách tuyển dụng," },
       paragraphs: [
         {
-          en: "I am writing to apply for the Business Analyst position. I am a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (GPA 3.64/4.0), and I am currently a Business Analyst intern at Saigon International General Hospital and the Public Transport Management Center (MCPT).",
-          vi: "Em xin ứng tuyển vị trí Business Analyst. Em là sinh viên năm cuối ngành Hệ thống thông tin quản lý, Trường Đại học Giao thông Vận tải TP.HCM (GPA 3.64/4.0), hiện đang thực tập Business Analyst tại Bệnh viện Đa khoa Quốc tế Sài Gòn và Trung tâm Quản lý Giao thông Công cộng (MCPT).",
+          en: "I am writing to apply for the Business Analyst position. I am a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (GPA 3.64/4.0), and I have recently completed Business Analyst internships at Saigon International General Hospital and the Public Transport Management Center (MCPT).",
+          vi: "Em xin ứng tuyển vị trí Business Analyst. Em là sinh viên năm cuối ngành Hệ thống thông tin quản lý, Trường Đại học Giao thông Vận tải TP.HCM (GPA 3.64/4.0), vừa hoàn thành kỳ thực tập Business Analyst tại Bệnh viện Đa khoa Quốc tế Sài Gòn và Trung tâm Quản lý Giao thông Công cộng (MCPT).",
         },
         {
-          en: "At MCPT, I led a 40-member student team to build a bus pass issuance system for citizens. I interviewed MCPT staff, modeled the processes in BPMN, wrote the SRS and user stories with acceptance criteria, and coordinated UAT before handover. At the hospital, I built the first dashboard for corporate health check contracts from scratch, so the CEO and the FP&A team can see where each contract and payment is waiting. These experiences taught me that a good Business Analyst listens carefully, asks the right questions and checks every detail.",
-          vi: "Tại MCPT, em dẫn dắt nhóm 40 sinh viên xây dựng hệ thống cấp thẻ xe buýt cho người dân. Em trực tiếp phỏng vấn cán bộ MCPT, mô hình hóa quy trình bằng BPMN, viết SRS và user story kèm tiêu chí chấp nhận, rồi điều phối UAT trước khi bàn giao. Tại bệnh viện, em tự xây dựng từ đầu dashboard đầu tiên theo dõi hợp đồng khám sức khỏe doanh nghiệp, giúp CEO và bộ phận FP&A thấy từng hợp đồng, từng khoản thanh toán đang nằm ở khâu nào. Những trải nghiệm này giúp em hiểu rằng một Business Analyst tốt cần biết lắng nghe, đặt đúng câu hỏi và cẩn thận đến từng chi tiết.",
+          en: "At MCPT, I led a 40-member student team to build a bus pass issuance system for citizens. I joined on-site surveys with MCPT staff, co-wrote the SRS and BRD with acceptance criteria for each use case, and ran UAT before handover, where all 43 in-scope scenarios passed. At the hospital, I built the first dashboard for corporate health check contracts from scratch, so the CEO and the FP&A team can see where each contract and payment is waiting. These experiences taught me that a good Business Analyst listens carefully, asks the right questions and checks every detail.",
+          vi: "Tại MCPT, em dẫn dắt nhóm 40 sinh viên xây dựng hệ thống cấp thẻ xe buýt cho người dân. Em tham gia khảo sát thực tế cùng cán bộ MCPT, cùng viết SRS, BRD kèm tiêu chí chấp nhận cho từng use case, và thực hiện UAT trước khi bàn giao, với 43/43 kịch bản trong phạm vi đạt yêu cầu. Tại bệnh viện, em tự xây dựng từ đầu dashboard đầu tiên theo dõi hợp đồng khám sức khỏe doanh nghiệp, giúp CEO và bộ phận FP&A thấy từng hợp đồng, từng khoản thanh toán đang nằm ở khâu nào. Những trải nghiệm này giúp em hiểu rằng một Business Analyst tốt cần biết lắng nghe, đặt đúng câu hỏi và cẩn thận đến từng chi tiết.",
         },
         {
           en: "I know that I still have a lot to learn, and that is exactly why I am applying. I hope to learn from experienced analysts, work on real products and real problems, and grow step by step. I learn quickly, I am happy to start with small tasks, and I always try to finish what I start with care.",
@@ -174,18 +174,17 @@ export const profile = {
     // state "now" pulses, "open" is the role I'm applying for; the rest are later goals
     careerPath: [
       {
-        state: "now",
-        stage: { en: "Now", vi: "Hiện tại" },
+        stage: { en: "Completed", vi: "Đã hoàn thành" },
         title: { en: "Business Analyst Intern", vi: "Thực tập sinh Business Analyst" },
-        note: { en: "SIG & MCPT · since 08/2026", vi: "SIG & MCPT · từ 08/2026" },
+        note: { en: "SIG & MCPT · 08–11/2026", vi: "SIG & MCPT · 08–11/2026" },
       },
       {
         state: "open",
         stage: { en: "Looking for", vi: "Đang tìm" },
         title: { en: "DA / BA Intern or Fresher", vi: "Thực tập sinh / Fresher DA, BA" },
         note: {
-          en: "Ready to start · on-site, hybrid or remote",
-          vi: "Sẵn sàng nhận việc · onsite, hybrid hoặc remote",
+          en: "Full-time from 12/2026 · on-site, hybrid or remote",
+          vi: "Toàn thời gian từ 12/2026 · onsite, hybrid hoặc remote",
         },
       },
       {
@@ -207,7 +206,7 @@ export const profile = {
       desc: { en: "Agree on the business question with stakeholders before touching any data.", vi: "Thống nhất câu hỏi kinh doanh với các bên liên quan trước khi làm việc với dữ liệu." },
       role: "ba" as Role,
       icon: "ask",
-      tools: ["Stakeholder interviews", "Workshops", "User stories"],
+      tools: ["Stakeholder interviews", "Workshops", "Use cases"],
       usedIn: [] as string[],
     },
     {
@@ -247,7 +246,7 @@ export const profile = {
       desc: { en: "Model the process and write requirements the development team can build from.", vi: "Mô hình hóa quy trình và viết tài liệu yêu cầu để đội phát triển triển khai." },
       role: "ba" as Role,
       icon: "specify",
-      tools: ["BRD / SRS", "BPMN", "Use cases", "Figma", "Jira"],
+      tools: ["BRD / SRS", "BPMN", "Use cases", "Jira", "Confluence"],
       usedIn: [] as string[],
     },
   ],
@@ -258,10 +257,10 @@ export const profile = {
       org: { en: "Saigon International General Hospital (SIG)", vi: "Bệnh viện Đa khoa Quốc tế Sài Gòn (SIG)" },
       short: "SIG",
       period: { en: "Aug – Nov 2026", vi: "T8 – T11/2026" },
-      current: true,
+      current: false,
       desc: {
-        en: "Data and business analysis for a private hospital with several branches, from framing questions with stakeholders to building dashboards for senior management.",
-        vi: "Phân tích dữ liệu và nghiệp vụ cho một bệnh viện tư nhân nhiều chi nhánh: từ cùng các bên liên quan xác định vấn đề đến xây dựng dashboard cho Ban Giám đốc.",
+        en: "In-house Business Analyst in the FP&A team of a private hospital with several branches, reporting to the CEO and the head of FP&A: from sitting with the departments that enter the data to building the reports and tools they use.",
+        vi: "Business Analyst nội bộ thuộc phòng FP&A của một bệnh viện tư nhân nhiều chi nhánh, báo cáo cho CEO và trưởng phòng FP&A: từ ngồi cùng các phòng ban nhập liệu đến xây dựng báo cáo và công cụ cho họ sử dụng.",
       },
       highlights: [
         {
@@ -273,12 +272,16 @@ export const profile = {
           vi: "Phân tích yếu tố tác động đến doanh thu khám bệnh, cận lâm sàng (CLS) và xét nghiệm: tách doanh thu thuần thành lượt khám × đơn giá × tỷ lệ chỉ định, đo mức đóng góp của từng yếu tố vào biến động, chi tiết đến cấp chuyên khoa và bác sĩ.",
         },
         {
-          en: "Built the first corporate health check dashboard from scratch (none existed before) for the CEO and FP&A, with AI-assisted coding: an Apps Script web app with email-based access that tracks each contract from signing to payment across Sales, medical secretaries, doctors and Accounting, with overdue alerts, stage aging and a cash-flow waterfall.",
-          vi: "Tự xây dựng từ đầu dashboard Khám sức khỏe doanh nghiệp đầu tiên (trước đó chưa có) cho CEO và FP&A, với sự hỗ trợ của AI: web app Apps Script phân quyền theo email, theo dõi từng hợp đồng từ lúc ký đến lúc thu tiền qua các bộ phận Kinh doanh, Thư ký y khoa, Bác sĩ và Kế toán; có cảnh báo quá hạn, thời gian tồn đọng ở từng khâu và biểu đồ thác nước dòng tiền.",
+          en: "Built the first end-to-end report for corporate health check contracts (none existed before) for the CEO and FP&A: sat with Accounting to see how each step is entered, then tracked each contract from signing to payment across Sales, medical secretaries, doctors and Accounting, with overdue alerts, stage aging and a cash-flow waterfall. Moved it from a Google Sheet dashboard to an Apps Script web app shared by link, with email-based access per department; coded with Claude Code from my requirements, tested it myself and walked FP&A and Accounting through it.",
+          vi: "Xây dựng báo cáo xuyên suốt đầu tiên cho hợp đồng khám sức khỏe doanh nghiệp (trước đó chưa có) cho CEO và FP&A: ngồi cùng Kế toán để xem cách nhập từng bước, rồi theo dõi từng hợp đồng từ lúc ký đến lúc thu tiền qua Kinh doanh, Thư ký y khoa, Bác sĩ và Kế toán, có cảnh báo quá hạn, thời gian tồn đọng ở từng khâu và biểu đồ thác nước dòng tiền. Chuyển từ dashboard Google Sheet sang web app Apps Script gửi bằng link, phân quyền theo email cho từng phòng ban; code bằng Claude Code theo yêu cầu mình đặc tả, tự kiểm thử và hướng dẫn FP&A, Kế toán sử dụng.",
         },
         {
-          en: "Automation and reporting: an Apps Script tool that extracts data from PDF files and maps names to the right columns with a dictionary, which cut entry time from over 20 minutes to 2–5 minutes per file (double-check included); a basic Looker Studio report on surgery and inpatient activity; and weekly AMC contract updates for the management report.",
-          vi: "Tự động hóa và báo cáo: công cụ Apps Script trích xuất dữ liệu từ file PDF và dùng từ điển để map tên đúng cột, rút thời gian nhập từ hơn 20 phút xuống còn 2–5 phút mỗi file (đã gồm bước kiểm tra lại); báo cáo Phẫu thuật – Nội trú cơ bản trên Looker Studio; và cập nhật số liệu hợp đồng AMC hằng tuần cho báo cáo quản trị.",
+          en: "Inpatient surgery bill entry: watched how Accounting entered surgery bills (long item lists summed by hand and checked by eye), then built an Apps Script tool that reads the PDF with OCR and matches each item to its category, cutting entry from 10 to 2 minutes per bill, checking included. Also a basic Looker Studio report on surgery and inpatient activity, and weekly AMC contract updates for the management report.",
+          vi: "Nhập bảng kê phẫu thuật nội trú: quan sát cách Kế toán nhập bảng kê (cộng tay, dò mắt danh mục dài), rồi xây công cụ Apps Script đọc PDF bằng OCR và khớp từng mục vào đúng nhóm, rút thời gian nhập từ 10 xuống 2 phút mỗi bảng kê, đã gồm bước kiểm tra. Ngoài ra có báo cáo Phẫu thuật – Nội trú cơ bản trên Looker Studio và cập nhật số liệu hợp đồng AMC hằng tuần cho báo cáo quản trị.",
+        },
+        {
+          en: "Safe AI use in FP&A: built MaskSheet, a browser-only tool deployed on Vercel that masks sensitive figures before colleagues paste data into AI, and showed the team how to use it.",
+          vi: "Dùng AI an toàn trong FP&A: xây MaskSheet, công cụ chạy trên trình duyệt (deploy bằng Vercel) che dữ liệu nhạy cảm trước khi đồng nghiệp đưa vào AI, và hướng dẫn nhanh cả phòng sử dụng.",
         },
       ] as L[],
       caseStudies: ["sig-revenue-drivers", "sig-promotion-analysis", "sig-kskdn-dashboard"],
@@ -291,7 +294,7 @@ export const profile = {
       org: { en: "Public Transport Management Center (MCPT)", vi: "Trung tâm Quản lý Giao thông Công cộng (MCPT)" },
       short: "MCPT",
       period: { en: "Aug – Nov 2026", vi: "T8 – T11/2026" },
-      current: true,
+      current: false,
       desc: {
         en: "Project Lead and Business Analyst for Ho Chi Minh City's bus card issuance system for citizens, from multi-channel application intake to batch Excel export for card printing. Led a 40-member team and worked directly with MCPT leadership.",
         vi: "Project Lead kiêm Business Analyst cho hệ thống cấp thẻ xe buýt cho người dân TP.HCM — từ tiếp nhận hồ sơ đa kênh đến xuất file Excel hàng loạt cho đơn vị in thẻ. Điều phối đội ngũ 40 thành viên và làm việc trực tiếp với Ban Lãnh đạo MCPT.",
@@ -302,23 +305,23 @@ export const profile = {
           vi: "Quản lý đội ngũ 40 thành viên chia thành 4 nhóm (BA, Frontend/Mobile, Backend, QA); làm việc với các trưởng nhóm để chia nhỏ công việc, theo dõi các mốc tiến độ và kiểm soát chất lượng sản phẩm bàn giao.",
         },
         {
-          en: "Acted as the main link between the student project team and MCPT leadership: gathered the initial business requirements, prepared on-site interview questions to find operational pain points, and modeled the AS-IS and TO-BE processes in BPMN.",
-          vi: "Là đầu mối giữa nhóm dự án sinh viên và Ban Lãnh đạo MCPT: tiếp nhận yêu cầu nghiệp vụ ban đầu, soạn bộ câu hỏi phỏng vấn khảo sát thực tế để tìm điểm nghẽn vận hành, và mô hình hóa quy trình AS-IS, TO-BE bằng BPMN.",
+          en: "Acted as the main link between the student project team and MCPT leadership: gathered the initial business requirements, wrote the project charter and scope, and ran on-site surveys to find operational pain points.",
+          vi: "Là đầu mối giữa nhóm dự án sinh viên và Ban Lãnh đạo MCPT: tiếp nhận yêu cầu nghiệp vụ ban đầu, viết Project Charter và xác định phạm vi, khảo sát thực tế để tìm điểm nghẽn vận hành.",
         },
         {
-          en: "Prepared and led the first demo with MCPT leadership to agree on the project baseline, drawing a clear line between in-scope and out-of-scope features.",
-          vi: "Chuẩn bị nội dung và chủ trì buổi demo đầu tiên với Ban Lãnh đạo MCPT để chốt phạm vi dự án, phân định rõ tính năng trong phạm vi (in-scope) và ngoài phạm vi (out-of-scope).",
+          en: "Prepared and led the first demo with MCPT leadership to agree on the project baseline, then presented at the team's demos and logged requirement changes after each.",
+          vi: "Chuẩn bị nội dung và chủ trì buổi demo đầu tiên với Ban Lãnh đạo MCPT để chốt phạm vi dự án, sau đó thuyết trình tại các buổi demo của nhóm và ghi nhận thay đổi yêu cầu sau mỗi buổi.",
         },
         {
-          en: "Reviewed and refined the SRS and PRD with a co-lead BA, and contributed to the database and data model design for citizen identity verification and card number pool management.",
-          vi: "Cùng BA đồng phụ trách rà soát và hoàn thiện SRS, PRD; tham gia một phần thiết kế cơ sở dữ liệu và mô hình dữ liệu cho chức năng xác thực thông tin công dân và quản lý kho số thẻ.",
+          en: "Co-wrote the SRS, BRD and data dictionary (team total: 68 functional requirements with MoSCoW priorities, use cases with acceptance criteria, 33 tables), reviewed the team's BPMN models, and wrote the use case specification and activity diagram for module 5.",
+          vi: "Cùng viết SRS, BRD và từ điển dữ liệu (cả nhóm: 68 yêu cầu chức năng ưu tiên theo MoSCoW, use case kèm tiêu chí chấp nhận, 33 bảng dữ liệu); rà soát mô hình BPMN của nhóm và viết đặc tả use case, activity diagram cho module 5.",
         },
         {
-          en: "Owned the full project documentation set (SRS, PRD, data dictionary, UML diagrams, use cases, user stories, interview guides and UAT test scripts), and managed workflows and stakeholder communication in every phase, without writing code.",
-          vi: "Chịu trách nhiệm toàn bộ bộ tài liệu dự án (SRS, PRD, Data Dictionary, sơ đồ UML, Use Case, User Story, bộ câu hỏi phỏng vấn, kịch bản kiểm thử UAT); quản lý tiến trình dự án và giao tiếp với các bên liên quan qua mọi giai đoạn, không trực tiếp viết code.",
+          en: "Reviewed all 4 handover documents (314 pages) and ran 7 UAT scenarios (Web Admin and end-to-end); the system was handed over with 43/43 in-scope UAT scenarios passed and 0 open defects. MCPT has piloted it and is integrating it with its existing systems, for an expected 3,000+ applications a day.",
+          vi: "Rà soát toàn bộ 4 tài liệu bàn giao (314 trang) và thực hiện 7 kịch bản UAT (Web Admin và liên thông toàn trình); hệ thống được bàn giao với 43/43 kịch bản UAT trong phạm vi đạt, 0 lỗi tồn đọng. MCPT đã chạy thử và đang tích hợp vào hệ thống hiện có, dự kiến tiếp nhận hơn 3.000 hồ sơ mỗi ngày.",
         },
       ] as L[],
-      tags: ["Business Analysis", "Project Management", "BPMN", "SRS", "PRD", "UML", "UAT", "Public transport"],
+      tags: ["Business Analysis", "Project Management", "BPMN", "SRS", "BRD", "UML", "UAT", "Public transport"],
       logo: "/images/work/mcpt-logo.png",
       photo: "/images/work/mcpt-cover.webp",
     },
@@ -806,10 +809,11 @@ export const profile = {
       slug: "uth-mis-purchasing",
       role: "ba",
       university: true,
+      featured: true,
       title: { en: "Retail purchasing, from store shortage to supplier order", vi: "Mua hàng chuỗi bán lẻ: từ cửa hàng thiếu hàng đến đơn mua nhà cung cấp" },
       summary: {
-        en: "Interviewed a multi-store retailer to find where purchasing breaks down, then delivered BPMN models, a fit-gap analysis and three custom Odoo 19 modules with a live demo.",
-        vi: "Phỏng vấn một chuỗi bán lẻ để tìm điểm nghẽn trong quy trình mua hàng, sau đó xây dựng mô hình BPMN, phân tích fit-gap và phát triển ba module Odoo 19 kèm bản demo trực tuyến.",
+        en: "Led a 6-person team that interviewed a merchandising staff member at Central Retail Vietnam to find where purchasing breaks down, then delivered BPMN models, a fit-gap analysis and three custom Odoo 19 modules with a live demo. Graded 9.5/10, the highest in the class.",
+        vi: "Dẫn dắt nhóm 6 người phỏng vấn một nhân sự bộ phận Merchandise của Central Retail Việt Nam để tìm điểm nghẽn trong quy trình mua hàng, sau đó xây dựng mô hình BPMN, phân tích fit-gap và phát triển ba module Odoo 19 kèm bản demo trực tuyến. Đồ án đạt 9.5/10, cao nhất lớp.",
       },
       cover: "/images/projects/uth-purchasing-pr-fulfillment-options.webp",
       note: {
@@ -836,31 +840,32 @@ export const profile = {
       ],
       stack: ["Odoo 19", "Python", "PostgreSQL", "Docker", "GitHub Actions"],
       methods: ["Stakeholder interviews", "BPMN AS-IS / TO-BE", "Fit-gap analysis", "Business rules"],
-      period: { en: "04–05/2026 · UTH coursework (made public 10/2026)", vi: "04–05/2026 · Đồ án môn học tại UTH (công khai 10/2026)" },
-      myRole: { en: "Business Analyst & lead developer", vi: "Business Analyst kiêm lập trình viên chính" },
+      period: { en: "03–04/2026 · UTH coursework (made public 10/2026)", vi: "03–04/2026 · Đồ án môn học tại UTH (công khai 10/2026)" },
+      myRole: { en: "Team lead, Business Analyst & lead developer", vi: "Trưởng nhóm, Business Analyst kiêm lập trình viên chính" },
       team: { en: "Team of 6", vi: "Nhóm 6 người" },
       contributions: [
-        { en: "Wrote the interview guide and interviewed the retailer's staff in person.", vi: "Soạn bộ câu hỏi và trực tiếp phỏng vấn nhân sự doanh nghiệp." },
-        { en: "Modeled the AS-IS and TO-BE purchasing processes in BPMN.", vi: "Mô hình hóa quy trình mua hàng AS-IS và TO-BE bằng BPMN." },
+        { en: "Led the 6-person team, wrote the interview guide and interviewed a merchandising staff member at Central Retail Vietnam in person.", vi: "Dẫn dắt nhóm 6 người, soạn bộ câu hỏi và trực tiếp phỏng vấn một nhân sự bộ phận Merchandise của Central Retail Việt Nam." },
+        { en: "Mapped 5 AS-IS processes (stock check, replenishment, store receiving, recall, promotion) and designed the TO-BE process in BPMN.", vi: "Mô hình hóa 5 quy trình AS-IS (kiểm tồn, bổ sung hàng, nhận hàng, thu hồi, khuyến mãi) và thiết kế quy trình TO-BE bằng BPMN." },
         { en: "Ran a fit-gap analysis of 9 areas against standard Odoo.", vi: "Phân tích fit-gap 9 hạng mục so với Odoo tiêu chuẩn." },
         { en: "Turned business rules into requirements: budget control, QC and near-expiry stock.", vi: "Chuyển quy tắc nghiệp vụ thành yêu cầu: kiểm soát ngân sách, QC và hàng cận hạn." },
         { en: "Led the module development and set up the automated deployment.", vi: "Phụ trách chính phần phát triển module và thiết lập triển khai tự động." },
       ],
       metrics: [
+        { value: "9.5/10", label: { en: "final grade, the highest in the class", vi: "điểm đồ án, cao nhất lớp" } },
         { value: "9", label: { en: "fit-gap areas covered: configured where Odoo fits, built where it does not", vi: "hạng mục fit-gap: cấu hình khi Odoo đã đáp ứng, tự phát triển khi còn thiếu" } },
         { value: "3", label: { en: "custom modules that extend 14 standard Odoo models without changing the core", vi: "module tự phát triển, mở rộng 14 model chuẩn của Odoo mà không sửa mã lõi" } },
         { value: "1", label: { en: "purchase request shared by 3 roles, replacing long email chains", vi: "phiếu yêu cầu mua hàng dùng chung cho 3 vai trò, thay cho chuỗi email dài" } },
       ],
       context: {
-        en: "Multi-store retail chains restock from two sources: the central warehouse and external suppliers. For the MIS Practical Project course, I prepared an interview guide and interviewed staff at a large retailer about how purchasing really works. The pain points were clear: requests were made by hand over email, there was no early warning for low or near-expiry stock, and budgets were only checked after the money was spent. Standard Odoo covers purchasing and inventory, but not the full flow from store to merchandising to supplier.",
-        vi: "Chuỗi bán lẻ nhiều cửa hàng bổ sung hàng từ hai nguồn: kho tổng và nhà cung cấp bên ngoài. Trong học phần Đồ án thực tế Hệ thống thông tin quản lý, tôi soạn bộ câu hỏi và trực tiếp phỏng vấn nhân sự của một nhà bán lẻ lớn về quy trình mua hàng thực tế. Vấn đề hiện rõ: phiếu yêu cầu lập thủ công qua email, không có cảnh báo sớm khi sắp hết hàng hay hàng cận hạn, và ngân sách chỉ được kiểm tra sau khi đã chi. Odoo tiêu chuẩn đã có mua hàng và quản lý kho, nhưng chưa đáp ứng trọn luồng cửa hàng → Merchandise → nguồn cung.",
+        en: "Multi-store retail chains restock from two sources: the central warehouse and external suppliers. For the MIS Practical Project course, I prepared an interview guide and interviewed a merchandising staff member at Central Retail Vietnam about how purchasing really works, along with an assumed warehouse in/out flow for Odoo. The pain points were clear: requests were made by hand over email, there was no early warning for low or near-expiry stock, and budgets were only checked after the money was spent. Standard Odoo covers purchasing and inventory, but not the full flow from store to merchandising to supplier.",
+        vi: "Chuỗi bán lẻ nhiều cửa hàng bổ sung hàng từ hai nguồn: kho tổng và nhà cung cấp bên ngoài. Trong học phần Đồ án thực tế Hệ thống thông tin quản lý, tôi soạn bộ câu hỏi và trực tiếp phỏng vấn một nhân sự bộ phận Merchandise của Central Retail Việt Nam về quy trình mua hàng thực tế, cùng luồng nhập xuất kho giả định cho Odoo. Vấn đề hiện rõ: phiếu yêu cầu lập thủ công qua email, không có cảnh báo sớm khi sắp hết hàng hay hàng cận hạn, và ngân sách chỉ được kiểm tra sau khi đã chi. Odoo tiêu chuẩn đã có mua hàng và quản lý kho, nhưng chưa đáp ứng trọn luồng cửa hàng → Merchandise → nguồn cung.",
       },
       process: [
         {
           title: { en: "Interview the business", vi: "Phỏng vấn doanh nghiệp" },
           body: {
-            en: "Wrote an interview guide, then met the retailer's staff in person to learn how a store request moves to merchandising, the warehouse and suppliers. Their answers became the requirements and the pain-point list: manual requests, email threads, data out of sync and late budget checks.",
-            vi: "Soạn bộ câu hỏi phỏng vấn, rồi gặp trực tiếp nhân sự doanh nghiệp để hiểu một yêu cầu từ cửa hàng được chuyển đến Merchandise, kho và nhà cung cấp như thế nào. Câu trả lời được tổng hợp thành danh sách yêu cầu và vấn đề: lập phiếu thủ công, trao đổi qua email, dữ liệu không đồng bộ và kiểm tra ngân sách quá muộn.",
+            en: "Wrote an interview guide, then met a merchandising staff member in person to learn how a store request moves to merchandising, the warehouse and suppliers. The answers became the requirements and the pain-point list: manual requests, email threads, data out of sync and late budget checks.",
+            vi: "Soạn bộ câu hỏi phỏng vấn, rồi gặp trực tiếp một nhân sự bộ phận Merchandise để hiểu một yêu cầu từ cửa hàng được chuyển đến Merchandise, kho và nhà cung cấp như thế nào. Câu trả lời được tổng hợp thành danh sách yêu cầu và vấn đề: lập phiếu thủ công, trao đổi qua email, dữ liệu không đồng bộ và kiểm tra ngân sách quá muộn.",
           },
         },
         {
