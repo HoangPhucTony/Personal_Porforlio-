@@ -3,12 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import { profile } from "../data/profile";
 import { ui } from "../data/ui";
-import { useActiveSection, useRole } from "../hooks";
+import { useActiveSection } from "../hooks";
 import { useLang } from "../i18n";
 import { Avatar, LangToggle } from "./ui";
 import { CvPicker } from "./Cv";
 
-const IDS = ["about", "experience", "projects", "contact"] as const;
+const IDS = ["about", "experience", "projects", "data", "contact"] as const;
 
 function Socials() {
   const links = [
@@ -39,8 +39,7 @@ export default function Sidebar() {
   const active = useActiveSection(IDS as unknown as string[]);
   const [open, setOpen] = useState(false);
   const name = t(profile.name);
-  const { role } = useRole();
-  const cv = <CvPicker current={role} />;
+  const cv = <CvPicker current="ba" />;
 
   const nav = (
     <nav aria-label="Sections">
@@ -80,7 +79,7 @@ export default function Sidebar() {
           <Avatar photo={profile.photo} initials={profile.initials} alt={name} size={72} />
           <h1 className="heading mt-5 text-2xl uppercase tracking-wide">{name}</h1>
           <p className="mt-1 text-sm">
-            <span className="text-da">Data</span> <span className="text-muted-fg">&amp;</span> <span className="text-ba">Business</span> Analyst
+            <span className="text-ba">Business</span> Analyst
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted-fg">
             <span className="relative flex h-2 w-2">

@@ -14,7 +14,7 @@
   --primary-fg: 222 47% 7%;
   --da: 178 60% 52%;
   --ba: 38 85% 62%;
-  --accent: var(--da);
+  --accent: var(--ba);
   --accent-fg: 222 47% 7%;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;

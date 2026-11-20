@@ -36,7 +36,6 @@ export type Project = {
 
 export type CoverLetter = {
   pdf: { en: string; vi: string };
-  date: L;
   greeting: L;
   paragraphs: L[];
   closing: L;
@@ -69,45 +68,18 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/dohoangphuc0606/",
   github: "https://github.com/HoangPhucTony",
   // CV download buttons stay hidden until the PDF is in public/cv/ and its path is set here,
-  // e.g. "/cv/CV_DoHoangPhuc_DA.pdf" (a missing file would download the site's HTML instead).
+  // e.g. "/cv/CV_BA_DoHoangPhuc.pdf" (a missing file would download the site's HTML instead).
   cv: {
-    da: "/cv/CV_DA_DoHoangPhuc.pdf",
     ba: "/cv/CV_BA_DoHoangPhuc.pdf",
-  } as Record<Role, string>,
+  } as Partial<Record<Role, string>>,
   // page images for the CV preview (rendered from the PDF at 150 dpi)
   cvPreview: {
-    da: ["/cv/CV_DA_DoHoangPhuc-1.webp", "/cv/CV_DA_DoHoangPhuc-2.webp"],
     ba: ["/cv/CV_BA_DoHoangPhuc-1.webp", "/cv/CV_BA_DoHoangPhuc-2.webp"],
-  } as Record<Role, string[]>,
+  } as Partial<Record<Role, string[]>>,
   // shown in the CV preview next to the CV; same text as the CoverLetter_*.pdf files in public/cv
   coverLetter: {
-    da: {
-      pdf: { en: "/cv/CoverLetter_DA_DoHoangPhuc_EN.pdf", vi: "/cv/CoverLetter_DA_DoHoangPhuc_VI.pdf" },
-      date: { en: "Ho Chi Minh City, 1 November 2026", vi: "TP. Hồ Chí Minh, ngày 01 tháng 11 năm 2026" },
-      greeting: { en: "Dear Hiring Manager,", vi: "Kính gửi Anh/Chị phụ trách tuyển dụng," },
-      paragraphs: [
-        {
-          en: "I am writing to apply for the Data Analyst position. I am a final-year Management Information Systems student at the University of Transport Ho Chi Minh City (GPA 3.64/4.0), and I have recently completed an internship at Saigon International General Hospital, where much of my work was data analysis and reporting.",
-          vi: "Em xin ứng tuyển vị trí Data Analyst. Em là sinh viên năm cuối ngành Hệ thống thông tin quản lý, Trường Đại học Giao thông Vận tải TP.HCM (GPA 3.64/4.0), vừa hoàn thành kỳ thực tập tại Bệnh viện Đa khoa Quốc tế Sài Gòn, nơi nhiều công việc của em liên quan đến phân tích dữ liệu và báo cáo.",
-        },
-        {
-          en: "At the hospital, I broke net revenue down into six drivers and measured how much each one changed, down to specialty and doctor level, which moved the discussion from patient volume to order rates. I also built the first dashboard for corporate health check contracts from scratch, with clear KPIs and data-quality checks, so the CEO and the FP&A team can see where each contract and payment is waiting. In my university projects, I built Power BI models with DAX and learned to check my own numbers carefully: re-running one project revealed a data leak that made a model look perfect.",
-          vi: "Tại bệnh viện, em tách doanh thu thuần thành sáu yếu tố và đo mức thay đổi của từng yếu tố, chi tiết đến cấp chuyên khoa và bác sĩ, giúp cuộc thảo luận chuyển từ lượng bệnh nhân sang tỷ lệ chỉ định. Em cũng tự xây dựng từ đầu dashboard đầu tiên theo dõi hợp đồng khám sức khỏe doanh nghiệp, với các KPI rõ ràng và bộ kiểm tra chất lượng dữ liệu, giúp CEO và bộ phận FP&A thấy từng hợp đồng, từng khoản thanh toán đang nằm ở khâu nào. Trong các đồ án ở trường, em xây dựng mô hình Power BI với DAX và học được cách tự kiểm tra kỹ số liệu của mình: khi chạy lại một dự án, em phát hiện lỗi rò rỉ dữ liệu khiến mô hình trông “hoàn hảo” một cách sai lệch.",
-        },
-        {
-          en: "I know that I still have a lot to learn, and that is exactly why I am applying. I hope to learn from experienced analysts, work with real data and real business questions, and grow step by step. I learn quickly, I am happy to start with small tasks, and I always try to finish what I start with care.",
-          vi: "Em biết mình vẫn còn nhiều điều phải học, và đó cũng chính là lý do em ứng tuyển. Em mong được học hỏi từ các anh chị đi trước, được làm việc với dữ liệu và bài toán kinh doanh thực tế, và trưởng thành từng bước. Em học nhanh, sẵn sàng bắt đầu từ những việc nhỏ và luôn cố gắng hoàn thành chu đáo những gì mình đã nhận.",
-        },
-        {
-          en: "If I am given the chance, I will do my very best to contribute to the team and to improve every day. My case studies are available at dohoangphuc.vercel.app. Thank you sincerely for your time and consideration. I would be grateful for the opportunity to talk with you.",
-          vi: "Nếu có cơ hội, em sẽ cố gắng hết sức để đóng góp cho đội ngũ và tiến bộ mỗi ngày. Anh/Chị có thể xem chi tiết các dự án của em tại dohoangphuc.vercel.app. Em xin chân thành cảm ơn Anh/Chị đã dành thời gian đọc thư và rất mong có dịp được trao đổi thêm.",
-        },
-      ],
-      closing: { en: "Sincerely,", vi: "Trân trọng," },
-    },
     ba: {
       pdf: { en: "/cv/CoverLetter_DoHoangPhuc_EN.pdf", vi: "/cv/CoverLetter_DoHoangPhuc_VI.pdf" },
-      date: { en: "Ho Chi Minh City, 1 November 2026", vi: "TP. Hồ Chí Minh, ngày 01 tháng 11 năm 2026" },
       greeting: { en: "Dear Hiring Manager,", vi: "Kính gửi Anh/Chị phụ trách tuyển dụng," },
       paragraphs: [
         {
@@ -137,28 +109,28 @@ export const profile = {
 
   intro: {
     // "\n" splits the two lines; the second line is highlighted
-    question: { en: "What story are\nyour numbers telling?", vi: "Những con số của bạn\nđang kể câu chuyện gì?" } as L,
+    question: { en: "What does your process\nreally look like?", vi: "Quy trình của bạn\nthực sự trông như thế nào?" } as L,
     blurb: {
-      en: "The points in this chart always keep the same mean, standard deviation and correlation. Only their shape changes. Summary statistics can hide the real story, so I look beyond them, find that story and turn it into decisions a team can act on.",
-      vi: "Các điểm trong biểu đồ luôn giữ nguyên trung bình, độ lệch chuẩn và hệ số tương quan — chỉ có hình dạng thay đổi. Chỉ số tổng hợp có thể che khuất câu chuyện thật. Tôi nhìn sâu hơn để tìm ra câu chuyện đó và biến nó thành quyết định mà đội ngũ có thể triển khai.",
+      en: "The same work can pass through ten handoffs or three. I sit with the people who do it, map how it really runs, find where it breaks and design the version that works, then write it up as requirements a team can build.",
+      vi: "Cùng một công việc có thể đi qua mười lần chuyền tay hoặc chỉ ba. Tôi ngồi cùng người làm, vẽ lại cách công việc thực sự diễn ra, tìm chỗ tắc và thiết kế phiên bản chạy được, rồi viết thành yêu cầu để đội phát triển xây dựng.",
     } as L,
   },
 
   about: {
     // three lines; the middle one is muted
     headline: {
-      en: "Hi, I'm Phuc.\nI find the numbers —\nand the needs behind them.",
-      vi: "Xin chào, tôi là Phúc.\nTôi tìm ra ý nghĩa của con số —\nvà nhu cầu đằng sau chúng.",
+      en: "Hi, I'm Phuc.\nI see how work really runs —\nand design how it should.",
+      vi: "Xin chào, tôi là Phúc.\nTôi hiểu quy trình đang chạy —\nvà thiết kế cách nó nên chạy.",
     } as L,
     // [[da:…]] / [[ba:…]] highlight a phrase in that role's colour
     paragraphs: [
       {
-        en: "I look at every problem from two angles: [[da:what the data shows]] and [[ba:what the business really needs]]. I clean, model and visualize data, then turn the findings into clear requirements, processes and decisions.",
-        vi: "Tôi nhìn mỗi vấn đề từ hai góc độ: [[da:dữ liệu đang nói gì]] và [[ba:doanh nghiệp thực sự cần gì]]. Tôi làm sạch, mô hình hóa và trực quan hóa dữ liệu, rồi chuyển các phát hiện thành yêu cầu, quy trình và quyết định rõ ràng.",
+        en: "I start from [[ba:what the business really needs]]: I sit with the people who do the work, map the process as it is and turn the gaps into clear requirements. [[da:Data]] is my strongest supporting skill, so every recommendation comes with numbers behind it.",
+        vi: "Tôi bắt đầu từ [[ba:điều doanh nghiệp thực sự cần]]: ngồi cùng người làm nghiệp vụ, mô hình hóa quy trình hiện tại và chuyển các khoảng trống thành yêu cầu rõ ràng. [[da:Dữ liệu]] là kỹ năng bổ sung mạnh nhất của tôi, nên mỗi đề xuất đều có số liệu đi kèm.",
       },
       {
-        en: "I am looking for an Intern or Fresher role as a Data Analyst or Business Analyst, where I can work with real data and real stakeholders. I learn quickly, I am happy to start with small tasks, and I want to support the team wherever I can add value.",
-        vi: "Tôi đang tìm vị trí Thực tập sinh hoặc Fresher Data Analyst / Business Analyst để được làm việc với dữ liệu thật và các bên liên quan thật. Tôi học nhanh, sẵn sàng bắt đầu từ việc nhỏ và luôn chủ động hỗ trợ đội ngũ ở những nơi tôi có thể đóng góp.",
+        en: "I am looking for a Business Analyst Intern or Fresher role, full-time from December 2026, where I can work with real stakeholders and keep learning from experienced analysts. I learn quickly and I am happy to start with small tasks.",
+        vi: "Tôi đang tìm vị trí Thực tập sinh hoặc Fresher Business Analyst, làm toàn thời gian từ tháng 12/2026, để được làm việc với các bên liên quan thật và tiếp tục học hỏi từ các anh chị đi trước. Tôi học nhanh và sẵn sàng bắt đầu từ việc nhỏ.",
       },
     ] as L[],
     education: {
@@ -181,7 +153,7 @@ export const profile = {
       {
         state: "open",
         stage: { en: "Looking for", vi: "Đang tìm" },
-        title: { en: "DA / BA Intern or Fresher", vi: "Thực tập sinh / Fresher DA, BA" },
+        title: { en: "BA Intern or Fresher", vi: "Thực tập sinh / Fresher BA" },
         note: {
           en: "Full-time from 12/2026 · on-site, hybrid or remote",
           vi: "Toàn thời gian từ 12/2026 · onsite, hybrid hoặc remote",
@@ -189,8 +161,8 @@ export const profile = {
       },
       {
         stage: { en: "Next", vi: "Tiếp theo" },
-        title: { en: "Data / Business Analyst", vi: "Data / Business Analyst" },
-        note: { en: "Own analysis and requirements from start to finish", vi: "Tự chủ phân tích và yêu cầu nghiệp vụ từ đầu đến cuối" },
+        title: { en: "Business Analyst", vi: "Business Analyst" },
+        note: { en: "Own requirements from start to finish", vi: "Tự chủ yêu cầu nghiệp vụ từ đầu đến cuối" },
       },
       {
         stage: { en: "Long term", vi: "Dài hạn" },
@@ -1263,7 +1235,7 @@ export const profile = {
   ] as Project[],
 
   contact: {
-    headline: { en: "Hiring a DA or BA intern or fresher? Let's talk.", vi: "Bạn đang tuyển Thực tập sinh / Fresher DA, BA? Hãy kết nối với tôi." } as L,
+    headline: { en: "Hiring a Business Analyst intern or fresher? Let's talk.", vi: "Bạn đang tuyển Thực tập sinh / Fresher Business Analyst? Hãy kết nối với tôi." } as L,
     note: {
       en: "Email is the fastest way to reach me. I am happy to walk you through any dashboard or requirements document in detail.",
       vi: "Email là cách nhanh nhất để liên hệ với tôi. Tôi sẵn lòng trình bày chi tiết bất kỳ dashboard hay tài liệu yêu cầu nào.",

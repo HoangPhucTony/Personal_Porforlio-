@@ -10,7 +10,8 @@ import { LangToggle } from "./ui";
 
 type Tab = "cv" | "letter";
 
-const ROLES: Role[] = ["da", "ba"];
+// only roles with a CV get a button (the site is BA-only now)
+const ROLES = (["da", "ba"] as Role[]).filter((r) => profile.cv[r]);
 // role pills: filled in the role's colour when chosen, tinted on hover otherwise
 const PILL_ON: Record<Role, string> = { da: "bg-da/15 text-da ring-1 ring-da/40", ba: "bg-ba/15 text-ba ring-1 ring-ba/40" };
 const PILL_OFF: Record<Role, string> = { da: "text-muted-fg hover:text-da", ba: "text-muted-fg hover:text-ba" };
@@ -65,7 +66,7 @@ const CARD_ON: Record<Role, string> = { da: "border-da/60 bg-da/10 text-fg", ba:
 const CARD_OFF: Record<Role, string> = { da: "border-line text-muted-fg hover:border-da/60 hover:text-fg", ba: "border-line text-muted-fg hover:border-ba/60 hover:text-fg" };
 const ICON: Record<Role, string> = { da: "text-da", ba: "text-ba" };
 
-/** "View CV: DA / BA": the visitor picks which CV to open. */
+/** "View CV": one button per role that has a CV (only BA now). */
 export function CvPicker({ current }: { current: Role }) {
   const { t } = useLang();
   return (
@@ -171,7 +172,7 @@ function CvModal({ role: initial, onClose }: { role: Role; onClose: () => void }
           </div>
           {tab === "letter" && <LangToggle id="cv-modal" />}
           <div className="ml-auto flex items-center gap-2">
-            <a href={file} download className="btn btn-accent !px-4 !py-2">
+            <a href={file ?? undefined} download className="btn btn-accent !px-4 !py-2">
               <Download size={14} /> <span className="hidden sm:inline">{t(ui.downloadPdf)}</span>
             </a>
             <button
@@ -190,7 +191,7 @@ function CvModal({ role: initial, onClose }: { role: Role; onClose: () => void }
         <div key={`${role}-${tab}`} role="tabpanel" data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-muted/50 p-3 sm:p-6">
           {tab === "cv" || !letter ? (
             <div className="mx-auto max-w-[48rem] space-y-4">
-              {profile.cvPreview[role].map((src, i) => (
+              {(profile.cvPreview[role] ?? []).map((src, i) => (
                 <img
                   key={src}
                   src={src}
@@ -211,7 +212,6 @@ function CvModal({ role: initial, onClose }: { role: Role; onClose: () => void }
                   {profile.phone} · {profile.email} · dohoangphuc.vercel.app
                 </p>
               </header>
-              <p className="mt-6 text-right">{t(letter.date)}</p>
               <p className="mt-6">{t(letter.greeting)}</p>
               {letter.paragraphs.map((p, i) => (
                 <p key={i} className="mt-4 sm:text-justify">

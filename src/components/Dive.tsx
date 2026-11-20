@@ -1,23 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { ui } from "../data/ui";
+import { useLang } from "../i18n";
 import { useScrollLock } from "../hooks";
 
-// a rising trend, in percent of the screen; the last point is where we dive in
-const POINTS: [number, number][] = [
-  [0, 82], [9, 76], [17, 80], [26, 67], [35, 71], [44, 58], [52, 62], [61, 47], [70, 51], [82, 30],
-];
-const [END_X, END_Y] = POINTS[POINTS.length - 1];
+type Step = { x: number; y: number; kind: "start" | "task" | "gateway" | "corner" | "end"; label?: keyof typeof ui.intro.flow };
 
-const DRAW = 0.7; // seconds for the line
-const DIVE = 0.55; // seconds for the last point to open onto the site
+// the TO-BE flow across the screen, in percent; the end event is where we dive in
+const STEPS: Step[] = [
+  { x: 8, y: 62, kind: "start" },
+  { x: 24, y: 62, kind: "task", label: "request" },
+  { x: 41, y: 62, kind: "task", label: "approve" },
+  { x: 57, y: 62, kind: "gateway" },
+  { x: 57, y: 38, kind: "corner" },
+  { x: 73, y: 38, kind: "task", label: "transfer" },
+  { x: 89, y: 38, kind: "end" },
+];
+const END = STEPS[STEPS.length - 1];
+
+const DRAW = 0.9; // seconds for the flow
+const DIVE = 0.55; // seconds for the end event to open onto the site
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Second intro screen, about a second long: a trend line draws across the screen and its
- * last point opens up into the site. Any click or key skips it.
+ * Second intro screen, about a second and a half: the TO-BE flow draws across the screen,
+ * each step lights up as the flow reaches it, and the end event opens up into the site.
+ * Any click or key skips it.
  */
 export default function Dive({ onDone }: { onDone: () => void }) {
+  const { t } = useLang();
   const finished = useRef(false);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
@@ -30,7 +42,12 @@ export default function Dive({ onDone }: { onDone: () => void }) {
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  const path = "M" + POINTS.map(([x, y]) => `${(x / 100) * size.w},${(y / 100) * size.h}`).join(" L");
+  const px = STEPS.map((s) => [(s.x / 100) * size.w, (s.y / 100) * size.h]);
+  const path = "M" + px.map(([x, y]) => `${x},${y}`).join(" L");
+  // each step lights up when the line reaches it, so its delay follows the length drawn so far
+  const seg = px.slice(1).map(([x, y], i) => Math.hypot(x - px[i][0], y - px[i][1]));
+  const total = seg.reduce((a, b) => a + b, 0);
+  const reach = px.map((_, i) => (seg.slice(0, i).reduce((a, b) => a + b, 0) / total) * DRAW);
 
   const finish = () => {
     if (finished.current) return;
@@ -61,8 +78,8 @@ export default function Dive({ onDone }: { onDone: () => void }) {
       <svg aria-hidden viewBox={`0 0 ${size.w} ${size.h}`} className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="dive-line" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="hsl(var(--da))" stopOpacity="0.2" />
-            <stop offset="1" stopColor="hsl(var(--da))" />
+            <stop offset="0" stopColor="hsl(var(--ba))" stopOpacity="0.25" />
+            <stop offset="1" stopColor="hsl(var(--ba))" />
           </linearGradient>
         </defs>
         <motion.path
@@ -73,27 +90,37 @@ export default function Dive({ onDone }: { onDone: () => void }) {
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: DRAW, ease: "easeInOut" }}
+          transition={{ duration: DRAW, ease: "linear" }}
         />
       </svg>
 
-      {/* data points light up as the line reaches them (HTML, so they stay round on any screen) */}
-      {POINTS.slice(0, -1).map(([x, y], i) => (
-        <motion.span
-          key={x}
-          aria-hidden
-          className="absolute -ml-[0.1875rem] -mt-[0.1875rem] h-1.5 w-1.5 rounded-full bg-da/70"
-          style={{ left: `${x}%`, top: `${y}%` }}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.2, delay: (i / (POINTS.length - 1)) * DRAW }}
-        />
-      ))}
+      {/* BPMN shapes light up as the flow reaches them (HTML, so they stay crisp on any screen) */}
+      {STEPS.map((s, i) =>
+        s.kind === "corner" || s.kind === "end" ? null : (
+          <motion.div
+            key={i}
+            aria-hidden
+            className="absolute flex h-0 w-0 items-center justify-center"
+            style={{ left: `${s.x}%`, top: `${s.y}%` }}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.25, delay: reach[i], ease }}
+          >
+            {s.kind === "start" && <span className="h-4 w-4 shrink-0 rounded-full border-2 border-fg/70 bg-bg" />}
+            {s.kind === "gateway" && <span className="h-5 w-5 shrink-0 rotate-45 border-2 border-ba bg-bg" />}
+            {s.kind === "task" && s.label && (
+              <span className="shrink-0 whitespace-nowrap rounded-lg border border-ba/80 bg-card px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-fg shadow-[0_0_24px_-6px_hsl(var(--ba)/0.6)]">
+                {t(ui.intro.flow[s.label])}
+              </span>
+            )}
+          </motion.div>
+        ),
+      )}
 
-      {/* the last point: pops, then grows past the edges of the screen */}
-      <div aria-hidden className="absolute flex h-0 w-0 items-center justify-center" style={{ left: `${END_X}%`, top: `${END_Y}%` }}>
+      {/* the end event: pops, then grows past the edges of the screen */}
+      <div aria-hidden className="absolute flex h-0 w-0 items-center justify-center" style={{ left: `${END.x}%`, top: `${END.y}%` }}>
         <motion.span
-          className="h-[300vmax] w-[300vmax] shrink-0 rounded-full border-2 border-da bg-[radial-gradient(circle,hsl(var(--da)/0.35),hsl(var(--bg))_70%)] shadow-[0_0_40px_hsl(var(--da))]"
+          className="h-[300vmax] w-[300vmax] shrink-0 rounded-full border-2 border-ba bg-[radial-gradient(circle,hsl(var(--ba)/0.35),hsl(var(--bg))_70%)] shadow-[0_0_40px_hsl(var(--ba))]"
           initial={{ scale: 0 }}
           animate={{ scale: [0, 0.012, 0.007, 1] }}
           transition={{ duration: DIVE + 0.2, delay: DRAW - 0.1, times: [0, 0.2, 0.3, 1], ease }}

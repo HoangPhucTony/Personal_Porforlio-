@@ -32,7 +32,7 @@ export default function Contact() {
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-card via-card/80 to-card/30" />
 
-        <p className="label mb-6">04 — {t(ui.nav.contact)}</p>
+        <p className="label mb-6">05 — {t(ui.nav.contact)}</p>
         <h2 className="heading max-w-2xl text-4xl uppercase sm:text-5xl">{t(profile.contact.headline)}</h2>
         <p className="mt-5 max-w-xl text-muted-fg">{t(profile.contact.note)}</p>
 
@@ -47,7 +47,7 @@ export default function Contact() {
               {l.label} <ArrowUpRight size={14} />
             </a>
           ))}
-          {(["da", "ba"] as const).map((r) => (
+          {(["ba"] as const).map((r) => (
             <CvButton key={r} role={r} className="btn border border-accent/50 text-accent hover:bg-accent/10">
               <FileText size={14} /> {t(ui.cvFor, { role: t(ui.roleLabel[r]) })}
             </CvButton>

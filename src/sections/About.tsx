@@ -192,10 +192,10 @@ export default function About() {
 
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
         <Reveal delay={0.05} className="tile relative overflow-hidden p-8 sm:p-10 lg:col-span-2">
-          {/* DA → BA hairline and a soft glow from each corner */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-da via-da/40 to-ba" />
-          <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-64 w-64 rounded-full bg-da/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-64 w-64 rounded-full bg-ba/10 blur-3xl" />
+          {/* BA → DA hairline and a soft glow from each corner */}
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-ba via-ba/40 to-da" />
+          <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-64 w-64 rounded-full bg-ba/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-64 w-64 rounded-full bg-da/10 blur-3xl" />
           <span aria-hidden className="pointer-events-none absolute right-6 top-2 font-display text-[7.5rem] leading-none text-fg/[0.05]">
             &rdquo;
           </span>
@@ -210,9 +210,9 @@ export default function About() {
           ))}
 
           <div className="mt-8 flex flex-wrap items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+            <span className="rounded-full border border-ba/40 bg-ba/10 px-3 py-1 text-ba">Business Analysis</span>
+            <span className="text-muted-fg">+</span>
             <span className="rounded-full border border-da/40 bg-da/10 px-3 py-1 text-da">Data</span>
-            <span className="text-muted-fg">×</span>
-            <span className="rounded-full border border-ba/40 bg-ba/10 px-3 py-1 text-ba">Business</span>
           </div>
         </Reveal>
 

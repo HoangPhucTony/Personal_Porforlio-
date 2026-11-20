@@ -7,8 +7,9 @@ import Backdrop from "../components/Backdrop";
 import About from "../sections/About";
 import Experience from "../sections/Experience";
 import Projects from "../sections/Projects";
+import DataSkills from "../sections/DataSkills";
 import Contact from "../sections/Contact";
-import { useReducedMotion, useRole } from "../hooks";
+import { useReducedMotion } from "../hooks";
 
 type Stage = "cover" | "dive" | "site";
 
@@ -23,7 +24,6 @@ function introSeen() {
 export default function Home() {
   // recruiters following a deep link (#projects) skip straight to the content
   const [stage, setStage] = useState<Stage>(() => (introSeen() || window.location.hash ? "site" : "cover"));
-  const { role, setRole } = useRole();
   const reduced = useReducedMotion();
 
   const enter = () => {
@@ -51,7 +51,8 @@ export default function Home() {
             <div className="max-w-[100rem] space-y-28">
               <About />
               <Experience />
-              <Projects role={role} setRole={setRole} />
+              <Projects />
+              <DataSkills />
               <Contact />
             </div>
           </main>

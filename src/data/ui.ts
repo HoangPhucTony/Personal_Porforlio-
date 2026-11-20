@@ -8,6 +8,7 @@ export const ui = {
     toolkit: { en: "Toolkit", vi: "Kỹ năng" },
     experience: { en: "Experience", vi: "Kinh nghiệm" },
     projects: { en: "Projects", vi: "Dự án" },
+    data: { en: "Data skills", vi: "Kỹ năng dữ liệu" },
     contact: { en: "Contact", vi: "Liên hệ" },
   } satisfies Record<string, L>,
 
@@ -58,6 +59,11 @@ export const ui = {
   projectsSoon: { en: "Case studies are coming soon. Please check back later.", vi: "Dự án đang được cập nhật, mời bạn quay lại sau." },
   featured: { en: "Featured", vi: "Nổi bật" },
   universityProject: { en: "University Project", vi: "Đồ án đại học" },
+  dataAside: { en: "Supporting skill · {n} case studies", vi: "Kỹ năng bổ sung · {n} case study" },
+  dataIntro: {
+    en: "Data is my strongest supporting skill as a Business Analyst: I check requirements and decisions with SQL, Power BI and Python. These case studies show that side of my work.",
+    vi: "Dữ liệu là kỹ năng bổ sung mạnh nhất của tôi khi làm Business Analyst: tôi kiểm chứng yêu cầu và quyết định bằng SQL, Power BI và Python. Các case study dưới đây cho thấy phần việc đó.",
+  },
   universityProjects: { en: "University Projects", vi: "Đồ án đại học" },
   universityHint: { en: "UTH coursework, individual and team projects", vi: "Đồ án môn học tại UTH, cá nhân và nhóm" },
   viewCase: { en: "View case study", vi: "Xem chi tiết" },
@@ -108,17 +114,37 @@ export const ui = {
   } as Record<Role, L[]>,
 
   intro: {
-    sameStats: { en: "Same stats. Different shape.", vi: "Cùng chỉ số. Khác hình dạng." },
-    credit: { en: "Datasaurus Dozen · Matejka & Fitzmaurice, 2017", vi: "Datasaurus Dozen · Matejka & Fitzmaurice, 2017" },
-    shapes: {
-      dino: { en: "Dino", vi: "Khủng long" },
-      star: { en: "Star", vi: "Ngôi sao" },
-      bullseye: { en: "Bullseye", vi: "Hồng tâm" },
-      x_shape: { en: "X", vi: "Chữ X" },
-      h_lines: { en: "Lines", vi: "Đường ngang" },
-      circle: { en: "Circle", vi: "Vòng tròn" },
-    } as Record<string, L>,
-    pickShape: { en: "Pick a shape", vi: "Chọn hình" },
+    sameWork: { en: "Same work. Different shape.", vi: "Cùng một việc. Khác hình dạng." },
+    credit: { en: "Illustrative retail purchasing flow", vi: "Sơ đồ minh họa luồng mua hàng bán lẻ" },
+    pickView: { en: "Pick a view", vi: "Chọn góc nhìn" },
+    altAsis: {
+      en: "AS-IS process: a store request passes through email, Excel and two rework loops before it reaches the warehouse",
+      vi: "Quy trình AS-IS: yêu cầu của cửa hàng đi qua email, Excel và hai vòng làm lại trước khi tới kho",
+    },
+    altTobe: {
+      en: "TO-BE process: the store raises a request, merchandising approves, and one decision sends it to the warehouse or a supplier",
+      vi: "Quy trình TO-BE: cửa hàng tạo yêu cầu, Merchandise duyệt, một điểm quyết định chuyển tới kho hoặc nhà cung cấp",
+    },
+    nodes: {
+      store: { en: "Store", vi: "Cửa hàng" },
+      email: { en: "Email", vi: "Email" },
+      excel: { en: "Excel", vi: "Excel" },
+      merch: { en: "Merchandise", vi: "Merchandise" },
+      inStock: { en: "In stock?", vi: "Còn hàng?" },
+      warehouse: { en: "Warehouse", vi: "Kho tổng" },
+      supplier: { en: "Supplier PO", vi: "Đặt NCC" },
+    },
+    flow: {
+      request: { en: "Request", vi: "Yêu cầu" },
+      approve: { en: "Approve", vi: "Duyệt" },
+      transfer: { en: "Transfer", vi: "Điều chuyển" },
+    },
+    stats: {
+      steps: { en: "Steps", vi: "Bước" },
+      handoffs: { en: "Handoffs", vi: "Chuyền tay" },
+      loops: { en: "Rework", vi: "Làm lại" },
+      manual: { en: "Manual", vi: "Thủ công" },
+    },
   },
 
   footerBuilt: { en: "Built with React, Vite & Tailwind CSS", vi: "Xây dựng bằng React, Vite và Tailwind CSS" },

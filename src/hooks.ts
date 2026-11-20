@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Lenis from "lenis";
-import type { Role } from "./data/profile";
 
 /** Rewrites one query param in place: keeps the #hash and the scroll position. */
 export function useSetQueryParam() {
@@ -13,15 +12,6 @@ export function useSetQueryParam() {
     params.set(key, value);
     navigate({ pathname: location.pathname, search: `?${params}`, hash: location.hash }, { replace: true, preventScrollReset: true });
   };
-}
-
-/** Role tab synced with ?role=da|ba so each application can link straight to its group. */
-export function useRole() {
-  const { search } = useLocation();
-  const setParam = useSetQueryParam();
-  const role: Role = new URLSearchParams(search).get("role") === "ba" ? "ba" : "da";
-  const setRole = (next: Role) => setParam("role", next);
-  return { role, setRole };
 }
 
 export function useReducedMotion() {

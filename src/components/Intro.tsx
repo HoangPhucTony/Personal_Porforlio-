@@ -5,15 +5,15 @@ import { ui } from "../data/ui";
 import { useLang } from "../i18n";
 import { useReducedMotion, useScrollLock } from "../hooks";
 import Motes from "./Motes";
-import Datasaurus from "./Datasaurus";
+import ProcessFlow from "./ProcessFlow";
 import { Avatar, LangToggle } from "./ui";
 
 // clicks on these keep their own job instead of entering the site
 const KEEP_CLICK = "button, a, [data-keep-click]";
 
 /**
- * Cover screen: Saigon at night (city lights as data points), floating motes,
- * and the Datasaurus — same numbers, different stories.
+ * Cover screen: Saigon at night, floating motes, and the same purchasing work
+ * drawn as a tangled AS-IS process and a clean TO-BE flow.
  */
 export default function Intro({ onEnter }: { onEnter: () => void }) {
   const { t } = useLang();
@@ -47,7 +47,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
     const onWheel = (e: WheelEvent) => e.deltaY > 20 && enter();
     const onKey = (e: KeyboardEvent) => {
       if (["ArrowDown", "PageDown"].includes(e.key)) return enter();
-      // Enter / Space on a focused control (language toggle, shape chips) stays with that control
+      // Enter / Space on a focused control (language toggle, view chips) stays with that control
       if (["Enter", " "].includes(e.key) && !(document.activeElement as Element | null)?.closest?.(KEEP_CLICK)) enter();
     };
     let startY = 0;
@@ -122,7 +122,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       {/* top bar */}
       <motion.div {...fade(0.1)} className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 sm:px-12 sm:py-6">
         <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-fg sm:block">
-          <span className="text-da">Data</span> → Insight → <span className="text-ba">Requirement</span> → <span className="text-fg">Decision</span>
+          <span className="text-ba">Question</span> → AS-IS → TO-BE → <span className="text-fg">Requirement</span>
         </span>
         <span className="font-display text-lg font-semibold sm:hidden">{profile.initials}</span>
         <div data-keep-click className="cursor-auto">
@@ -131,15 +131,15 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       </motion.div>
 
       <div className="relative flex h-full flex-col justify-end gap-6 px-5 pb-8 pt-20 sm:px-12 sm:pb-12 lg:justify-end">
-        {/* Datasaurus panel */}
+        {/* process panel */}
         <motion.div {...fade(0.45)} data-keep-click className="w-full cursor-auto max-w-[28.75rem] self-end [@media(max-height:640px)]:hidden lg:absolute lg:right-12 lg:top-24 lg:max-w-[31.25rem]">
-          <Datasaurus />
+          <ProcessFlow />
         </motion.div>
 
         <motion.h1 {...fade(0.25)} className="heading max-w-4xl text-[clamp(2.1rem,6.4vw,5.6rem)] uppercase lg:max-w-[58%]">
           {q1}
           <br />
-          <span className="italic text-da">{q2}</span>
+          <span className="italic text-ba">{q2}</span>
         </motion.h1>
 
         <div className="grid gap-5 md:grid-cols-[auto_1fr_auto] md:items-end md:gap-8">
@@ -148,7 +148,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
             <div>
               <p className="font-display text-lg font-semibold uppercase tracking-wide">{name}</p>
               <p className="text-xs text-muted-fg">
-                <span className="text-da">Data</span> · <span className="text-ba">Business</span> Analyst · Portfolio {new Date().getFullYear()}
+                <span className="text-ba">Business</span> Analyst · Portfolio {new Date().getFullYear()}
               </p>
             </div>
           </motion.div>
@@ -160,8 +160,8 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           <motion.div {...fade(0.85)} className="flex flex-col items-start gap-2 md:items-end">
             <span className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em]">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-da/60" />
-                <span className="relative h-2.5 w-2.5 rounded-full bg-da" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-ba/60" />
+                <span className="relative h-2.5 w-2.5 rounded-full bg-ba" />
               </span>
               {t(ui.clickAnywhere)}
             </span>
@@ -172,7 +172,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
 
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-20 -ml-[2.75rem] -mt-[2.75rem] hidden h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full border border-da/70 bg-da/10 font-mono text-[0.625rem] uppercase tracking-[0.25em] text-fg backdrop-blur-sm lg:flex"
+        className="pointer-events-none fixed left-0 top-0 z-20 -ml-[2.75rem] -mt-[2.75rem] hidden h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full border border-ba/70 bg-ba/10 font-mono text-[0.625rem] uppercase tracking-[0.25em] text-fg backdrop-blur-sm lg:flex"
         style={{ x: cx, y: cy }}
         initial={false}
         animate={{ scale: ring && !leaving ? 1 : 0, opacity: ring && !leaving ? 1 : 0 }}
