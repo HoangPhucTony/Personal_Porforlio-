@@ -8,7 +8,7 @@ import { useLang } from "../i18n";
 import { Avatar, LangToggle } from "./ui";
 import { CvPicker } from "./Cv";
 
-const IDS = ["about", "experience", "projects", "data", "contact"] as const;
+const IDS = ["about", "experience", "skills", "projects", "contact"] as const;
 
 function Socials() {
   const links = [

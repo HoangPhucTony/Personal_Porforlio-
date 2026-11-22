@@ -3,6 +3,10 @@ import { motion, useSpring } from "framer-motion";
 import { useLang, type Lang } from "../i18n";
 import { useReducedMotion } from "../hooks";
 
+/** A card's title link stretched over the whole card, so chips inside it can stay separate links (z-[2]). */
+export const cardLink =
+  "after:absolute after:inset-0 after:z-[1] after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent";
+
 export function SectionHeader({ n, title, aside }: { n: string; title: string; aside?: ReactNode }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">

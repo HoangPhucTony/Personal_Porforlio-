@@ -2,11 +2,13 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useSpring } from "framer-motion";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
-import type { Project } from "../data/profile";
+import { skillsOf, type Project } from "../data/profile";
 import { ui } from "../data/ui";
 import { useLang } from "../i18n";
 import { useReducedMotion } from "../hooks";
 import Figure from "./Figure";
+import SkillChip from "./SkillChip";
+import { cardLink } from "./ui";
 
 /** Clickable card → /projects/:slug, with a soft 3D tilt toward the cursor. */
 export default function ProjectCard({ project: p, index, wide = !!p.featured }: { project: Project; index: number; wide?: boolean }) {
@@ -37,13 +39,10 @@ export default function ProjectCard({ project: p, index, wide = !!p.featured }: 
         ry.set(0);
       }}
     >
-      <Link
-        to={`/projects/${p.slug}`}
-        className="tile group flex h-full flex-col overflow-hidden hover:border-accent/40 hover:shadow-[0_30px_60px_-30px_hsl(var(--accent)/0.35)]"
-      >
+      <div className="tile group flex h-full flex-col overflow-hidden hover:border-accent/40 hover:shadow-[0_30px_60px_-30px_hsl(var(--accent)/0.35)]">
         <div className={`grid h-full ${wide ? "md:grid-cols-[1fr_1.1fr]" : ""}`}>
           <div className="grid-bg relative flex h-44 items-center justify-center overflow-hidden border-b border-line bg-muted/40 p-6 md:h-auto md:min-h-[12.5rem]">
-            <span className="absolute left-4 top-3 z-10 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted-fg">Fig. 2.{index + 1}</span>
+            <span className="absolute left-4 top-3 z-[1] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted-fg">Fig. 4.{index + 1}</span>
             {p.cover ? (
               <img
                 src={p.cover}
@@ -65,7 +64,11 @@ export default function ProjectCard({ project: p, index, wide = !!p.featured }: 
                 <GraduationCap size={12} /> {t(ui.universityProject)}
               </span>
             )}
-            <h3 className="font-display text-2xl font-semibold leading-tight transition-colors duration-300 group-hover:text-accent">{t(p.title)}</h3>
+            <h4 className="font-display text-2xl font-semibold leading-tight transition-colors duration-300 group-hover:text-accent">
+              <Link to={`/projects/${p.slug}`} className={cardLink}>
+                {t(p.title)}
+              </Link>
+            </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-fg">{t(p.summary)}</p>
 
             <dl className="mt-5 space-y-3 border-t border-line pt-4">
@@ -78,9 +81,9 @@ export default function ProjectCard({ project: p, index, wide = !!p.featured }: 
             </dl>
 
             <ul className="mt-5 flex flex-wrap gap-1.5">
-              {p.stack.map((s) => (
-                <li key={s} className="chip">
-                  {s}
+              {skillsOf(p.slug).map((s) => (
+                <li key={s.id}>
+                  <SkillChip skill={s} />
                 </li>
               ))}
             </ul>
@@ -90,7 +93,7 @@ export default function ProjectCard({ project: p, index, wide = !!p.featured }: 
             </span>
           </div>
         </div>
-      </Link>
+      </div>
     </motion.div>
   );
 }

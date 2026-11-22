@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Check, FileText, Github, GraduationCap, Info, TrendingUp, X } from "lucide-react";
-import { projectBySlug, projectsByRole } from "../data/profile";
+import { projectBySlug, projectsByRole, skillsOf } from "../data/profile";
 import { ui } from "../data/ui";
 import { useLang } from "../i18n";
 import { useScrollLock } from "../hooks";
@@ -10,6 +10,7 @@ import Backdrop from "../components/Backdrop";
 import Figure from "../components/Figure";
 import { LangToggle, Magnetic, Reveal } from "../components/ui";
 import { CvButton } from "../components/Cv";
+import SkillChip from "../components/SkillChip";
 
 function Lightbox({ src, caption, onClose }: { src: string; caption: string; onClose: () => void }) {
   const { t } = useLang();
@@ -161,6 +162,14 @@ export default function ProjectPage() {
                   <dd className="mt-1.5 text-sm">{t(p.team)}</dd>
                 </div>
               )}
+            </div>
+            <div>
+              <dt className="label">{t(ui.nav.skills)}</dt>
+              <dd className="mt-2 flex flex-wrap gap-1.5">
+                {skillsOf(p.slug).map((s) => (
+                  <SkillChip key={s.id} skill={s} />
+                ))}
+              </dd>
             </div>
             <div>
               <dt className="label">{t(ui.tools)}</dt>

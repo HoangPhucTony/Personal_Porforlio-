@@ -5,10 +5,9 @@ import type { Role } from "./profile";
 export const ui = {
   nav: {
     about: { en: "About", vi: "Giới thiệu" },
-    toolkit: { en: "Toolkit", vi: "Kỹ năng" },
     experience: { en: "Experience", vi: "Kinh nghiệm" },
+    skills: { en: "Skills", vi: "Kỹ năng" },
     projects: { en: "Projects", vi: "Dự án" },
-    data: { en: "Data skills", vi: "Kỹ năng dữ liệu" },
     contact: { en: "Contact", vi: "Liên hệ" },
   } satisfies Record<string, L>,
 
@@ -42,14 +41,15 @@ export const ui = {
   experienceCard: { en: "Experience", vi: "Kinh nghiệm" },
   careerPath: { en: "Career path", vi: "Lộ trình" },
 
-  toolkitTitle: { en: "From question to decision", vi: "Từ câu hỏi đến quyết định" },
-  toolkitFig: { en: "Fig. 1 · How I work", vi: "Hình 1 · Phương pháp làm việc" },
-  toolkitNote: {
-    en: "BA work defines the question and turns the findings into something the team can build. DA work finds the evidence in between.",
-    vi: "BA xác định đúng câu hỏi và biến phát hiện thành giải pháp có thể triển khai; DA tìm bằng chứng ở giữa hai bước đó.",
+  skillsAside: { en: "{n} skills · click one to see its projects", vi: "{n} kỹ năng · bấm để xem dự án" },
+  skillsIntro: {
+    en: "Each skill links to the projects where I used it. Click one to filter the projects below.",
+    vi: "Mỗi kỹ năng gắn với các dự án tôi đã dùng nó. Bấm vào một kỹ năng để lọc các dự án bên dưới.",
   },
-  stage: { en: "Stage", vi: "Bước" },
-  usedIn: { en: "Used in", vi: "Dùng trong" },
+  skillCount: { en: "{name}: {n} projects", vi: "{name}: {n} dự án" },
+  skillElsewhere: { en: "Used at {where}, no project page yet", vi: "Đã dùng tại {where}, chưa có trang dự án" },
+  filterBy: { en: "Projects using", vi: "Dự án có dùng" },
+  clearFilter: { en: "Clear filter", vi: "Bỏ lọc" },
 
   experienceTitle: { en: "Experience & education", vi: "Kinh nghiệm & học vấn" },
   experienceFig: { en: "Fig. 1 · Timeline", vi: "Hình 1 · Dòng thời gian" },
@@ -59,7 +59,10 @@ export const ui = {
   projectsSoon: { en: "Case studies are coming soon. Please check back later.", vi: "Dự án đang được cập nhật, mời bạn quay lại sau." },
   featured: { en: "Featured", vi: "Nổi bật" },
   universityProject: { en: "University Project", vi: "Đồ án đại học" },
-  dataAside: { en: "Supporting skill · {n} case studies", vi: "Kỹ năng bổ sung · {n} case study" },
+  projectGroup: {
+    ba: { en: "Business analysis", vi: "Phân tích nghiệp vụ" },
+    da: { en: "Data analysis", vi: "Phân tích dữ liệu" },
+  } as Record<Role, L>,
   dataIntro: {
     en: "Data is my strongest supporting skill as a Business Analyst: I check requirements and decisions with SQL, Power BI and Python. These case studies show that side of my work.",
     vi: "Dữ liệu là kỹ năng bổ sung mạnh nhất của tôi khi làm Business Analyst: tôi kiểm chứng yêu cầu và quyết định bằng SQL, Power BI và Python. Các case study dưới đây cho thấy phần việc đó.",

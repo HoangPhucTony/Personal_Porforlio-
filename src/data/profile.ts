@@ -34,6 +34,13 @@ export type Project = {
   demoLabel?: L; // overrides the role's default demo button text, e.g. "Live demo" for a running app
 };
 
+export type Skill = {
+  id: string; // URL: /?skill=<id>#projects
+  name: L | string;
+  projects: string[]; // slugs; empty = listed but not clickable
+  note?: string; // where it was used when there is no project page, e.g. "MCPT"
+};
+
 export type CoverLetter = {
   pdf: { en: string; vi: string };
   greeting: L;
@@ -171,57 +178,62 @@ export const profile = {
     ] as { state?: "now" | "open"; stage: L; title: L; note?: L }[],
   },
 
-  // The question → decision pipeline (sections/Toolkit.tsx, not shown on the home page right now)
-  pipeline: [
+  // Skills section: each skill lists the projects where I used it myself (teammates' parts and the Odoo code AI wrote are left out).
+  // Clicking a skill filters the projects (/?skill=<id>#projects); the cards and case study pages read their skill chips from here.
+  skills: [
     {
-      name: { en: "Ask", vi: "Đặt câu hỏi" },
-      desc: { en: "Agree on the business question with stakeholders before touching any data.", vi: "Thống nhất câu hỏi kinh doanh với các bên liên quan trước khi làm việc với dữ liệu." },
-      role: "ba" as Role,
-      icon: "ask",
-      tools: ["Stakeholder interviews", "Workshops", "Use cases"],
-      usedIn: [] as string[],
+      group: { en: "Business analysis", vi: "Phân tích nghiệp vụ" },
+      items: [
+        { id: "requirements", name: { en: "Requirements elicitation", vi: "Thu thập & đặc tả yêu cầu" }, projects: ["sig-kskdn-dashboard", "uth-mis-purchasing", "uth-badminton-odoo"] },
+        { id: "process-mapping", name: { en: "Process mapping · BPMN", vi: "Mô hình hóa quy trình · BPMN" }, projects: ["sig-kskdn-dashboard", "uth-mis-purchasing"] },
+        { id: "fit-gap", name: { en: "Fit-gap analysis", vi: "Phân tích fit-gap" }, projects: ["uth-mis-purchasing", "uth-badminton-odoo"] },
+        { id: "srs-brd-uat", name: "SRS · BRD · UAT", projects: [], note: "MCPT" },
+      ],
     },
     {
-      name: { en: "Collect", vi: "Thu thập" },
-      desc: { en: "Query, join and extract the data needed to answer it.", vi: "Truy vấn, nối bảng và trích xuất dữ liệu cần để trả lời câu hỏi." },
-      role: "da" as Role,
-      icon: "collect",
-      tools: ["SQL", "Excel", "APIs"],
-      usedIn: [] as string[],
+      group: { en: "BI & dashboards", vi: "BI & dashboard" },
+      items: [
+        { id: "power-bi", name: "Power BI", projects: ["uth-student-mental-health", "uth-aqi-anomaly"] },
+        { id: "dax", name: "DAX", projects: ["uth-student-mental-health", "uth-aqi-anomaly"] },
+        { id: "power-query", name: "Power Query", projects: ["uth-aqi-anomaly"] },
+        {
+          id: "dashboard-design",
+          name: { en: "Dashboard design", vi: "Thiết kế dashboard" },
+          projects: ["sig-kskdn-dashboard", "sig-revenue-drivers", "sig-promotion-analysis", "uth-student-mental-health", "uth-aqi-anomaly"],
+        },
+      ],
     },
     {
-      name: { en: "Clean & model", vi: "Làm sạch & mô hình hóa" },
-      desc: { en: "Fix data types, missing values and duplicates, then build a data model people can trust.", vi: "Xử lý kiểu dữ liệu, giá trị thiếu và bản ghi trùng; xây dựng mô hình dữ liệu đáng tin cậy." },
-      role: "da" as Role,
-      icon: "clean",
-      tools: ["Power Query", "Pandas", "Star schema"],
-      usedIn: [] as string[],
+      group: { en: "Spreadsheets", vi: "Bảng tính" },
+      items: [
+        { id: "google-sheets", name: "Google Sheets", projects: ["sig-revenue-drivers", "sig-promotion-analysis", "sig-kskdn-dashboard"] },
+        { id: "pivot-tables", name: { en: "Pivot tables", vi: "Pivot table" }, projects: ["sig-revenue-drivers", "sig-promotion-analysis"] },
+      ],
     },
     {
-      name: { en: "Analyze", vi: "Phân tích" },
-      desc: { en: "Explore, segment and test, looking at the whole distribution, not just the average.", vi: "Khám phá, phân khúc và kiểm định; xem cả phân phối, không chỉ giá trị trung bình." },
-      role: "da" as Role,
-      icon: "analyze",
-      tools: ["Python", "Statistics", "Segmentation"],
-      usedIn: [] as string[],
+      group: { en: "SQL & data modelling", vi: "SQL & mô hình dữ liệu" },
+      items: [
+        { id: "sql", name: "SQL", projects: ["sig-promotion-analysis", "uth-student-mental-health"] },
+        { id: "data-modelling", name: { en: "Data modelling · star schema", vi: "Mô hình dữ liệu · star schema" }, projects: ["uth-student-mental-health", "uth-aqi-anomaly"] },
+      ],
     },
     {
-      name: { en: "Visualize", vi: "Trực quan hóa" },
-      desc: { en: "Build dashboards that answer the original question clearly.", vi: "Xây dựng dashboard trả lời đúng và rõ câu hỏi ban đầu." },
-      role: "da" as Role,
-      icon: "visualize",
-      tools: ["Power BI", "Tableau", "DAX"],
-      usedIn: [] as string[],
+      group: { en: "Analysis & statistics", vi: "Phân tích & thống kê" },
+      items: [
+        { id: "variance-analysis", name: { en: "Variance analysis", vi: "Phân tích biến động" }, projects: ["sig-revenue-drivers"] },
+        { id: "anova-regression", name: { en: "ANOVA & regression", vi: "ANOVA & hồi quy" }, projects: ["sig-promotion-analysis"] },
+        { id: "python", name: "Python", projects: ["uth-timeseries-forecasting"] },
+        { id: "forecasting", name: { en: "Time series forecasting", vi: "Dự báo chuỗi thời gian" }, projects: ["uth-timeseries-forecasting"] },
+      ],
     },
     {
-      name: { en: "Specify & decide", vi: "Đặc tả & ra quyết định" },
-      desc: { en: "Model the process and write requirements the development team can build from.", vi: "Mô hình hóa quy trình và viết tài liệu yêu cầu để đội phát triển triển khai." },
-      role: "ba" as Role,
-      icon: "specify",
-      tools: ["BRD / SRS", "BPMN", "Use cases", "Jira", "Confluence"],
-      usedIn: [] as string[],
+      group: { en: "ERP & automation", vi: "ERP & tự động hóa" },
+      items: [
+        { id: "odoo", name: "Odoo ERP", projects: ["uth-mis-purchasing", "uth-badminton-odoo"] },
+        { id: "apps-script", name: "Google Apps Script", projects: ["sig-kskdn-dashboard"] },
+      ],
     },
-  ],
+  ] as { group: L; items: Skill[] }[],
 
   experience: [
     {
@@ -1246,3 +1258,10 @@ export const profile = {
 
 export const projectsByRole = (role: Role) => profile.projects.filter((p) => p.role === role);
 export const projectBySlug = (slug: string) => profile.projects.find((p) => p.slug === slug);
+
+export const allSkills = profile.skills.flatMap((g) => g.items);
+export const skillById = (id: string | null) => allSkills.find((s) => s.id === id);
+export const skillsOf = (slug: string) => allSkills.filter((s) => s.projects.includes(slug));
+
+// a mistyped slug would silently drop a project from its skill's filter
+for (const s of allSkills) for (const slug of s.projects) console.assert(!!projectBySlug(slug), `skill "${s.id}": no project "${slug}"`);

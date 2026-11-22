@@ -7,7 +7,7 @@ import Backdrop from "../components/Backdrop";
 import About from "../sections/About";
 import Experience from "../sections/Experience";
 import Projects from "../sections/Projects";
-import DataSkills from "../sections/DataSkills";
+import Skills from "../sections/Skills";
 import Contact from "../sections/Contact";
 import { useReducedMotion } from "../hooks";
 
@@ -51,8 +51,8 @@ export default function Home() {
             <div className="max-w-[100rem] space-y-28">
               <About />
               <Experience />
+              <Skills />
               <Projects />
-              <DataSkills />
               <Contact />
             </div>
           </main>
